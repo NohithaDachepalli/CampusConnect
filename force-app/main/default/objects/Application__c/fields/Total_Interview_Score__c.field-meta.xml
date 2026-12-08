@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Interview_Score__c</fullName>
+    <label>Total Interview Score</label>
+    <summarizedField>Interview__c.Total_Score_formula__c</summarizedField>
+    <summaryForeignKey>Interview__c.Application__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

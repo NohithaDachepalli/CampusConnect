@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campus_R__c</fullName>
+    <inlineHelpText>Select the campus that offers this academic programme.</inlineHelpText>
+    <label>Campus_R</label>
+    <referenceTo>Campus__c</referenceTo>
+    <relationshipLabel>Programmes (Campus_R)</relationshipLabel>
+    <relationshipName>Programmes1</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

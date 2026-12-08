@@ -1,0 +1,79 @@
+<apex:page standardController="Application__c" extensions="OfferLetterExtension" renderAs="pdf" applyBodyTag="false" showHeader="false">
+    <head>
+        <style>
+            body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #222; margin: 36px; }
+            .header { border-bottom: 2px solid #003366; padding-bottom: 12px; margin-bottom: 24px; }
+            .campus-title { font-size: 20px; font-weight: bold; color: #003366; }
+            .subtitle { font-size: 12px; color: #555; }
+            .section-title { font-size: 14px; font-weight: bold; color: #003366; margin-top: 20px; margin-bottom: 8px; }
+            table.fee-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+            table.fee-table th, table.fee-table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+            table.fee-table th { background-color: #f0f4f8; }
+            .signature-block { margin-top: 48px; }
+        </style>
+    </head>
+    <body>
+        <apex:pageMessages />
+
+        <apex:outputPanel rendered="{!isOffered}">
+            <div class="header">
+                <div class="campus-title">CampusConnect University — {!application.Programme__r.Campus_R__r.Name}</div>
+                <div class="subtitle">Office of Admissions | Official Provisional Offer of Admission</div>
+            </div>
+
+            <p><strong>Date:</strong> <apex:outputText value="{0,date,dd MMM yyyy}"><apex:param value="{!TODAY()}" /></apex:outputText></p>
+            <p><strong>Application Reference:</strong> {!application.Name}</p>
+
+            <p>
+                <strong>To,</strong><br/>
+                {!application.Applicant__r.Name}<br/>
+                {!application.Applicant__r.MailingStreet}<br/>
+                {!application.Applicant__r.MailingCity}, {!application.Applicant__r.MailingState} {!application.Applicant__r.MailingPostalCode}<br/>
+                {!application.Applicant__r.MailingCountry}
+            </p>
+
+            <div class="section-title">Subject: Offer of Admission — {!application.Programme__r.Name} ({!application.Programme__r.Programme_Code__c})</div>
+
+            <p>Dear {!application.Applicant__r.Name},</p>
+            <p>
+                We are pleased to offer you provisional admission to the <strong>{!application.Programme__r.Name}</strong> programme
+                under the <strong>{!application.Quota__c}</strong> quota at <strong>{!application.Programme__r.Campus_R__r.Name}</strong>.
+            </p>
+
+            <div class="section-title">Fee &amp; Scholarship Summary</div>
+            <table class="fee-table">
+                <tr>
+                    <th>Component</th>
+                    <th>Amount (INR)</th>
+                </tr>
+                <tr>
+                    <td>Annual Tuition Fee</td>
+                    <td>{!annualFee}</td>
+                </tr>
+                <tr>
+                    <td>Approved Scholarship</td>
+                    <td>- {!scholarshipAmount}</td>
+                </tr>
+                <tr>
+                    <td><strong>Net Payable Annual Fee</strong></td>
+                    <td><strong>{!netFee}</strong></td>
+                </tr>
+            </table>
+
+            <p style="margin-top: 16px;">
+                <strong>Offer Acceptance Deadline:</strong>
+                <apex:outputText value="{0,date,dd MMM yyyy}"><apex:param value="{!application.Offer_Deadline__c}" /></apex:outputText>.
+                Please confirm your acceptance and complete fee payment on or before this date, failing which this offer will lapse automatically.
+            </p>
+
+            <div class="signature-block">
+                <p>Sincerely,</p>
+                <br/><br/>
+                <p>
+                    <strong>Head of Admissions</strong><br/>
+                    CampusConnect Admissions Office
+                </p>
+            </div>
+        </apex:outputPanel>
+    </body>
+</apex:page>

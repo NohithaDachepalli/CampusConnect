@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Validation</name>
+    </customPermissions>
+    <description>rants Bypass Validation custom permission for Data Loader imports and administrative data migrations.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Data Migration Bypass</label>
+</PermissionSet>

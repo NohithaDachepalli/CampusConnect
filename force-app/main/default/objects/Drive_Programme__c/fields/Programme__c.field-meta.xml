@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Programme__c</fullName>
+    <inlineHelpText>Select the academic programme eligible for this placement drive.</inlineHelpText>
+    <label>Programme</label>
+    <referenceTo>Programme__c</referenceTo>
+    <relationshipLabel>Drive Programmes</relationshipLabel>
+    <relationshipName>Drive_Programmes</relationshipName>
+    <relationshipOrder>1</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

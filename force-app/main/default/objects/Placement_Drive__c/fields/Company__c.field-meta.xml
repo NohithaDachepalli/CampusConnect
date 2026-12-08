@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Company__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <inlineHelpText>Select the company conducting the placement drive.</inlineHelpText>
+    <label>Company</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Placement Drives</relationshipLabel>
+    <relationshipName>Placement_Drives</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

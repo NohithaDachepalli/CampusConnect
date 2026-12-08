@@ -1,0 +1,35 @@
+<template>
+    <article class="slds-card slds-card_boundary student-card slds-p-around_medium">
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                <h3 class="slds-text-heading_small slds-truncate" title={student.name}>
+                    {student.name}
+                </h3>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                    {student.programmeName}
+                </p>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-text-align_right slds-m-top_x-small slds-medium-m-top_none">
+                <span class={badgeClass}>CGPA: {student.cgpa}</span>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-top_medium slds-border_top slds-p-top_small">
+            <span class="slds-text-body_small">
+                Active Backlogs: <strong>{student.backlogs}</strong>
+            </span>
+
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <template if:true={student.isShortlisted}>
+                    <span class="slds-badge slds-theme_success slds-m-right_x-small">Shortlisted</span>
+                </template>
+                <lightning-input
+                    type="checkbox"
+                    label="Shortlist"
+                    checked={isSelected}
+                    onchange={handleCheckboxChange}>
+                </lightning-input>
+            </div>
+        </div>
+    </article>
+</template>

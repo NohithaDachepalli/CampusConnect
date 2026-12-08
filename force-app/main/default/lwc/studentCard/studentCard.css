@@ -1,0 +1,32 @@
+.student-card {
+    height: 100%;
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.student-card:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.cgpa-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cgpa-green {
+    background-color: #2e844a;
+    color: #ffffff;
+}
+
+.cgpa-amber {
+    background-color: #fe9339;
+    color: #080707;
+}
+
+.cgpa-grey {
+    background-color: #706e6b;
+    color: #ffffff;
+}

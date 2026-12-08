@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ready_for_Interview__c</fullName>
+    <formula>AND(
+    Documents_Required__c &gt; 0,
+    Documents_Verified__c = Documents_Required__c
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Ready for Interview</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

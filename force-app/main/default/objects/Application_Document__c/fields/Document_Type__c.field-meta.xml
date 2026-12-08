@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type__c</fullName>
+    <inlineHelpText>Select the type of document submitted by the applicant.</inlineHelpText>
+    <label>Document Type</label>
+    <referenceTo>Document_Type__c</referenceTo>
+    <relationshipLabel>Application Documents</relationshipLabel>
+    <relationshipName>Application_Documents</relationshipName>
+    <relationshipOrder>1</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

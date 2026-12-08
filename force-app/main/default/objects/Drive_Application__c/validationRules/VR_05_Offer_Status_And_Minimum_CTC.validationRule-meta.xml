@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_05_Offer_Status_And_Minimum_CTC</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp;
+(
+  (NOT(ISBLANK(TEXT(Offer_Status__c))) &amp;&amp; NOT(ISPICKVAL(Status__c, &quot;Selected&quot;))) ||
+  (NOT(ISBLANK(Offered_CTC__c)) &amp;&amp; Offered_CTC__c &lt; Placement_Drive__r.CTC__c)
+)</errorConditionFormula>
+    <errorDisplayField>Offer_Status__c</errorDisplayField>
+    <errorMessage>Offer Status can only be set when Status is Selected, and Offered CTC cannot be less than the Placement Drive CTC.</errorMessage>
+</ValidationRule>

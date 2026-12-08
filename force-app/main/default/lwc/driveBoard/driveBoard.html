@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Eligible Students Board" icon-name="standard:people">
+        <div slot="actions">
+            <lightning-button
+                variant="brand"
+                label={shortlistButtonLabel}
+                icon-name="utility:check"
+                disabled={isShortlistDisabled}
+                onclick={handleBulkShortlist}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <!-- Active Filter Summary -->
+            <div class="slds-m-bottom_small slds-text-body_small slds-text-color_weak">
+                Showing <strong>{filteredStudents.length}</strong> eligible student(s)
+                <template if:true={hasActiveFilter}>
+                    &nbsp;• Filter: <strong>{filterProgramme}</strong> (Min CGPA: <strong>{filterMinCgpa}</strong>)
+                </template>
+            </div>
+
+            <!-- Loading State -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-vertical_xx-large">
+                    <lightning-spinner alternative-text="Loading eligible students..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-vertical_small" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template if:true={isEmpty}>
+                <div class="slds-illustration slds-illustration_small slds-p-vertical_large slds-text-align_center">
+                    <p class="slds-text-heading_small slds-text-color_weak">
+                        No eligible students match the current drive criteria or filters.
+                    </p>
+                </div>
+            </template>
+
+            <!-- Responsive Desktop / Mobile Student Grid -->
+            <template if:true={hasStudents}>
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <template for:each={decoratedStudents} for:item="stu">
+                        <div key={stu.contactId} class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-m-bottom_small">
+                            <c-student-card
+                                student={stu}
+                                is-selected={stu.isSelected}
+                                onshortlisttoggle={handleShortlistToggle}>
+                            </c-student-card>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

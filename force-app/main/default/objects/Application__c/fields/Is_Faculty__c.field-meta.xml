@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Faculty__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Indicates whether this active user is authorized to conduct faculty interviews.</inlineHelpText>
+    <label>Is Faculty</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

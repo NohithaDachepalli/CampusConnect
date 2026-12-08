@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_For__c</fullName>
+    <inlineHelpText>Specify whether this document is required for domestic applicants, international applicants or both.</inlineHelpText>
+    <label>Required For</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Domestic, International, Both</fullName>
+                <default>false</default>
+                <label>Domestic, International, Both</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

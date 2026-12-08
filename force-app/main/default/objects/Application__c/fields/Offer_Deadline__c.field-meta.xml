@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Offer_Deadline__c</fullName>
+    <inlineHelpText>Enter the last date by which the applicant must respond to the admission offer.</inlineHelpText>
+    <label>Offer Deadline</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>
