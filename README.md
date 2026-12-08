@@ -1,4 +1,4 @@
-# CampusConnect University Group — Salesforce Platform Solution Documentation
+# CampusConnect University Group - Salesforce Platform
 
 ## 1. Business Context & Problem Statement
 CampusConnect University Group operates engineering and management colleges across three Indian campuses in **Tamil Nadu**, **Kerala**, and **Gujarat**, admitting students from **India** and three neighbouring countries: **Nepal**, **Sri Lanka**, and **Bangladesh**. All monetary fields operate in **Indian Rupees (₹)** as the org's single corporate currency.
